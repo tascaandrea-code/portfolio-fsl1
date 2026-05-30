@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="light" lang="it">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Andrea Tasca • PCTO Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#ffffff",
+                    "primary": "#000000",
+                    "accent-blue": "#1E3A8A",
+                    "on-background": "#1b1b1b",
+                    "on-surface": "#1b1b1b",
+                    "background": "#ffffff",
+                    "secondary": "#5d5f5d",
+                    "surface-container-low": "#f9fafb",
+                    "surface": "#ffffff",
+                    "on-surface-variant": "#4c4546",
+                    "glass-border": "rgba(30, 58, 138, 0.15)"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Syne"],
+                    "headline-md": ["Syne"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "display-hero": ["Syne"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Syne"]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        :root { --mouse-x: 50%; --mouse-y: 50%; }
+        body { background-color: #F4F4F2; color: #1b1b1b; overflow-x: hidden; scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .liquid-glass {
+            backdrop-filter: blur(40px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
+            border: 1px solid var(--glass-border);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+            position: relative; overflow: hidden;
+        }
+        .liquid-glass:hover { border-radius: 3rem !important; border-color: rgba(30, 58, 138, 0.4); box-shadow: 0 20px 60px -15px rgba(30, 58, 138, 0.15); }
+        .liquid-glass::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(30, 58, 138, 0.08) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.3s; pointer-events: none;
+        }
+        .liquid-glass:hover::after { opacity: 1; }
+        .bento-card { transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .watermark-text { font-family: 'Syne', sans-serif; font-weight: 800; line-height: 0.8; letter-spacing: -0.05em; color: rgba(0, 0, 0, 0.03); pointer-events: none; user-select: none; }
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-15px) rotate(5deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        .glass-shard { position: absolute; background: rgba(30, 58, 138, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(30, 58, 138, 0.1); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); z-index: -1; pointer-events: none; }
+        .status-dot { width: 8px; height: 8px; background: #1E3A8A; border-radius: 50%; box-shadow: 0 0 10px #1E3A8A; animation: pulse-blue 2s infinite; }
+        @keyframes pulse-blue { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.4); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(30, 58, 138, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(30, 58, 138, 0); } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .btn-magnetic { transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Decorative Floating Elements -->
+    <div class="glass-shard w-24 h-24 top-[15%] left-[5%] float-animation" style="animation-delay: 0.5s;"></div>
+    <div class="glass-shard w-32 h-32 top-[60%] right-[8%] float-animation" style="animation-delay: 2s; transform: rotate(45deg);"></div>
+
+    <!-- TopNavBar Cablata[cite: 1] -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-5xl rounded-full backdrop-blur-xl bg-white/60 border border-glass-border shadow-xl flex justify-between items-center px-4 md:px-8 py-3 z-50">
+        <div class="font-display-hero text-sm md:text-body-lg font-extrabold text-primary flex items-center gap-2 md:gap-3">
+            <img alt="Andrea Tasca Profile" class="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover border border-accent-blue/20" src="img/mia-foto.jpg"/>
+            <span class="hidden sm:inline">Andrea Tasca</span>
+            <div class="flex items-center gap-2 px-2 md:px-3 py-1 bg-accent-blue/10 rounded-full border border-accent-blue/20">
+                <div class="status-dot"></div>
+                <span class="text-[8px] md:text-[10px] font-label-caps uppercase tracking-tighter text-accent-blue">Attivo</span>
+            </div>
+        </div>
+        <div class="flex gap-4 md:gap-8 items-center">
+            <a class="font-display-hero text-[10px] md:text-label-caps text-accent-blue font-bold hover:text-accent-blue transition-all duration-300" href="index.html">Home</a>
+            <a class="font-display-hero text-[10px] md:text-label-caps text-secondary hover:text-primary transition-all duration-300" href="esperienze.html">Esperienze</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section[cite: 1] -->
+    <section class="min-h-screen flex flex-col justify-center px-6 md:px-16 pt-32 pb-20 relative overflow-hidden" id="home">
+        <div class="absolute -top-10 md:-top-20 -left-10 md:-left-20 watermark-text text-[10rem] md:text-[20rem] opacity-5 rotate-12">AT</div>
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+            <div class="reveal inline-flex items-center gap-3 mb-6 px-4 py-1.5 rounded-full border border-black/10 bg-white/50 backdrop-blur-sm font-body-md text-[10px] md:text-label-caps uppercase tracking-widest text-secondary shadow-sm">
+                <span class="w-1.5 h-1.5 bg-accent-blue rounded-full animate-pulse"></span>
+                Liceo Scientifico Edoardo Amaldi
+            </div>
+            <div class="reveal flex flex-col md:flex-row items-center md:items-start gap-4 mb-8">
+                <h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero text-tracking-tighter uppercase leading-[0.9] text-primary">
+                    ANDREA TASCA <br/><span class="text-accent-blue">PCTO Portfolio</span>
+                </h1>
+                <div class="w-16 h-16 md:w-24 md:h-24 rounded-full p-1 bg-white/40 backdrop-blur-md border border-glass-border shadow-lg flex-shrink-0 float-animation">
+                    <img alt="Andrea Tasca" class="w-full h-full rounded-full object-cover" src="img/mia-foto-hero.jpg"/>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+                <p class="reveal font-body-lg text-body-lg max-w-xl text-on-surface-variant leading-relaxed">
+                    Un'esplorazione critica dei percorsi formativi di Alternanza Scuola-Lavoro, documentando lo sviluppo di competenze trasversali tra ambito giuridico, sanitario e comunicativo.
+                </p>
+                <a href="esperienze.html" class="reveal flex gap-4 items-center group cursor-pointer">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-black/10 flex items-center justify-center float-animation bg-white/30 backdrop-blur-md group-hover:bg-accent-blue group-hover:border-accent-blue transition-all duration-500">
+                        <span class="material-symbols-outlined text-primary group-hover:text-white transition-colors" data-icon="arrow_forward">arrow_forward</span>
+                    </div>
+                    <div class="font-display-hero text-[10px] md:text-label-caps self-center tracking-widest group-hover:translate-x-2 transition-transform duration-300 text-secondary group-hover:text-accent-blue uppercase">Vedi Esperienze</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Hub Preview (Bento Grid)[cite: 1] -->
+    <section class="py-20 px-6 md:px-16 bg-white/40 relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="reveal flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-12">
+                <h2 class="font-display-hero text-headline-md uppercase tracking-tighter text-primary">I Percorsi di Formazione</h2>
+                <div class="hidden md:block h-[1px] flex-grow bg-gradient-to-r from-black/10 to-transparent"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Card 1: Healthcare[cite: 1] -->
+                <a href="esperienze.html#bolognini" class="reveal md:col-span-5 group bento-card relative overflow-hidden rounded-[2rem] min-h-[450px] liquid-glass p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="bg-accent-blue text-white px-3 py-1 rounded-full text-[10px] font-bold">GEN 2024</span>
+                            <span class="text-label-caps font-extrabold tracking-widest uppercase text-accent-blue text-[10px]">Healthcare</span>
+                        </div>
+                        <h3 class="font-display-hero text-headline-md mb-4 uppercase leading-tight text-primary">Ospedale Bolognini</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Analisi dei workflow di emergency e gestione multidisciplinare del paziente critico.</p>
+                    </div>
+                    <div>
+                        <div class="rounded-2xl overflow-hidden h-36 relative shadow-lg border-2 border-white/40 mb-4">
+                            <img alt="Ospedale Bolognini" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" src="img/ospedale-bolognini.jpg"/>
+                        </div>
+                        <div class="w-full bg-primary text-white font-display-hero text-[10px] tracking-widest uppercase py-4 rounded-xl flex items-center justify-center group-hover:bg-accent-blue transition-all btn-magnetic">Leggi Diario</div>
+                    </div>
+                </a>
+
+                <!-- Card 2: Journalism[cite: 1] -->
+                <a href="esperienze.html#infosostenibile" class="reveal md:col-span-7 group bento-card relative overflow-hidden rounded-[2rem] min-h-[450px] liquid-glass p-8 flex flex-col justify-end">
+                    <div class="absolute inset-0 z-0 opacity-10 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000">
+                        <img alt="Journalism" class="w-full h-full object-cover" src="img/infosostenibile-bg.jpg"/>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="bg-accent-blue text-white px-3 py-1 rounded-full text-[10px] font-bold">APR 2024</span>
+                            <span class="text-label-caps font-extrabold tracking-widest uppercase text-accent-blue text-[10px]">Journalism</span>
+                        </div>
+                        <h3 class="font-display-hero text-headline-md mb-4 uppercase tracking-tight text-primary">InfoSOStenibile</h3>
+                        <p class="font-body-md text-body-md max-w-xl mb-6 text-on-surface leading-relaxed">Focus sull'economia circolare nel territorio lombardo e trasformazione in contenuti editoriali.</p>
+                        <div class="w-full sm:w-fit bg-primary text-white font-display-hero text-[10px] tracking-widest uppercase px-12 py-4 rounded-xl flex items-center justify-center group-hover:bg-accent-blue transition-all btn-magnetic">Sfoglia Articoli</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer[cite: 1] -->
+    <footer class="w-full py-12 px-6 bg-white border-t border-black/5 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex flex-col items-center md:items-start gap-1">
+            <div class="font-display-hero text-body-lg font-black text-primary uppercase">Andrea Tasca</div>
+            <p class="font-body-md text-[10px] text-secondary tracking-widest uppercase opacity-60">Maturità 2026 • FSL Portfolio</p>
+        </div>
+        <div class="font-body-md text-[10px] md:text-xs text-on-surface opacity-40 text-center">
+            © 2026 Andrea Tasca • Liceo Edoardo Amaldi
+        </div>
+    </footer>
+
+    <script>
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        document.addEventListener('mousemove', (e) => {
+            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+        });
+
+        document.querySelectorAll('.btn-magnetic').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+            });
+            btn.addEventListener('mouseleave', () => { btn.style.transform = `translate(0px, 0px)`; });
+        });
+
+        document.querySelectorAll('.liquid-glass').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${x}%`);
+                card.style.setProperty('--mouse-y', `${y}%`);
+            });
+        });
+    </script>
+</body>
+</html>

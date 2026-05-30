@@ -1,0 +1,36 @@
+# Design System Specification: "Fluid Minimalism" Portfolio
+
+Questo documento definisce le linee guida visive, la palette cromatica, la tipografia e le interazioni dinamiche per il portfolio web di Andrea Tasca. L'obiettivo è coniugare un'estetica editoriale e bold con elementi d'avanguardia come il "Liquid Glass" e transizioni ottiche fluide.
+
+---
+
+## 1. Il Vibe Generale
+* **Stile:** Minimalista Editoriale Avanzato / Neo-Brutalism Morbido.
+* **Caratteristiche:** Titoli monumentali e asimmetrici, griglie fluide con angoli molto arrotondati (bento grid style), ampio uso dello spazio bianco per far "respirare" i contenuti, ed elementi di vetro liquido che fluttuano sopra l'interfaccia.
+* **Unicità:** Il contrasto tra la staticità monumentale del testo nero su sfondo chiaro e il dinamismo "liquido" dei bottoni e delle transizioni crea un effetto ottico premium e unico.
+
+---
+
+## 2. Palette Cromatica (Strict Rule: Max 3 Colori)
+
+La palette è ridotta all'essenziale per garantire il massimo minimalismo, delegando la tridimensionalità agli effetti di rifrazione del vetro.
+
+* **Sfondo Principale (Pristine White):** `#F4F4F2` -> Un bianco caldo, leggermente avorio e materico, che riposa la vista e dona un look editoriale.
+* **Testo e Struttura (Ink Black):** `#000000` -> Nero puro. Utilizzato per i titoli monumentali, i testi e i bordi netti di separazione.
+* **Effetto Vetro/Luce (Liquid Glow):** `#FFFFFF` -> Bianco puro semitrasparente utilizzato esclusivamente per i gradienti di riflesso, i bordi dei bottoni liquid glass e le sfocature di sfondo.
+
+---
+
+## 3. Tipografia
+
+* **Titoli (Display):** `Syne` (Alternativa standard Tailwind: `font-sans` con `font-black` e `tracking-tighter`). Esteso, geometrico, monumentale. Usato in pesi massimi (Extra Bold/Black) per i titoli delle sezioni.
+* **Testo Corpo (Body):** `Plus Jakarta Sans`. Pulito, geometrico, altamente leggibile anche a dimensioni ridotte (14px/16px).
+
+---
+
+## 4. Componente Chiave: Bottoni & Elementi "Liquid Glass"
+
+I bottoni e le card interattive sembreranno gocce di vetro liquido colate sulla pagina.
+* **Sfondo:** `backdrop-blur-md bg-white/20` (Effetto sfuocato trasparente).
+* **Bordo:** `border border-white/40` (Simula il riflesso di luce sul bordo del vetro).
+* **Ombra:** `shadow-[0_8px_32px_0_rgba(0,0,0,0.05)]` (Ombra morbidissima).
